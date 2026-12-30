@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#58cc02">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:,">
 <title>多鄰國網頁版客製化</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1733,6 +1736,13 @@ document.addEventListener("keydown", function(e){
 });
 
 renderHome();
+
+/* PWA：註冊離線快取，讓 Chrome 可以安裝成 App；註冊失敗（例如在本機或 Muse 內開啟）不影響使用 */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
