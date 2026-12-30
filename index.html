@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#58cc02">
+<meta name="theme-color" content="#00a0e9">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:,">
 <title>多鄰國網頁版客製化</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#58cc02; --green-dark:#46a302; --green-soft:#d7ffb8; --green-ink:#3c8500;
-  --blue:#1cb0f6; --blue-dark:#1899d6; --blue-soft:#ddf4ff;
-  --red:#ff4b4b; --red-dark:#d33131; --red-soft:#ffdfe0; --red-ink:#c81e1e;
-  --yellow:#ffc800; --orange:#ff9600; --purple:#ce82ff; --purple-dark:#a560e8; --purple-soft:#f3e8ff;
-  --night:#2b3a67; --night-dark:#1e2a4d;
-  --bg:#ffffff; --ink:#3c3c3c; --muted:#777; --line:#e5e5e5; --card:#fff;
-  --track:#e5e5e5;
+  --green:#00a0e9; --green-dark:#0077b6; --green-soft:#e1f3fd; --green-ink:#006aa6;
+  --blue:#00a0e9; --blue-dark:#0077b6; --blue-soft:#e1f3fd;
+  --red:#e60012; --red-dark:#b3000e; --red-soft:#ffe3e6; --red-ink:#b3000e;
+  --yellow:#ffd400; --orange:#f59e0b; --purple:#f472a0; --purple-dark:#d94f7e; --purple-soft:#ffe8f0;
+  --night:#1d3557; --night-dark:#12233d;
+  --bg:#f2faff; --ink:#173a5e; --muted:#5b7a94; --line:#cfe8f7; --card:#fff;
+  --track:#d8eefb; --outline:#173a5e; --bell:#ffd400; --door:#f8a5c2; --bread:#f2c078;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#131f24; --ink:#f1f7fb; --muted:#9db4c0; --line:#37464f; --card:#1b2b33;
-    --track:#37464f; --green-soft:#1d3a12; --green-ink:#8ee63a;
-    --blue-soft:#12303f; --red-soft:#3f1d1d; --red-ink:#ff8a8a;
-    --purple-soft:#33204a;
+    --bg:#0d2138; --ink:#f1f7fb; --muted:#a8c6dc; --line:#2c4a68; --card:#16304d;
+    --track:#2c4a68; --green-soft:#0e3a57; --green-ink:#7fd4ff;
+    --blue-soft:#0e3a57; --red-soft:#4a1620; --red-ink:#ff9aa5;
+    --purple-soft:#46203a; --outline:#dcefff;
   }
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -351,6 +351,125 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
   .recall-card .r-zh{font-size:26px} .recall-card .r-en{font-size:23px}
   .off-l{transform:translateX(-46px)} .off-r{transform:translateX(46px)}
 }
+
+/* ============ 小叮噹風格：天藍・白・紅領結・黃鈴鐺 ============ */
+body{
+  background:
+    radial-gradient(90px 34px at 12% 70px, rgba(255,255,255,.95) 60%, transparent 61%),
+    radial-gradient(120px 42px at 88% 150px, rgba(255,255,255,.9) 60%, transparent 61%),
+    radial-gradient(70px 28px at 78% 46px, rgba(255,255,255,.85) 60%, transparent 61%),
+    linear-gradient(180deg,#bfe9ff 0,#e8f7ff 340px,var(--bg) 640px);
+  background-attachment:fixed;
+}
+@media (prefers-color-scheme: dark){
+  body{background:
+    radial-gradient(2px 2px at 15% 90px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 82% 60px,#fff 50%,transparent 51%),
+    radial-gradient(2px 2px at 64% 170px,#ffe98a 50%,transparent 51%),
+    radial-gradient(2px 2px at 30% 220px,#fff 50%,transparent 51%),
+    linear-gradient(180deg,#0a1c33,#0d2138 480px)}
+}
+h1,h2,h3,.bubble,.btn,.unit-bar .u2,.q-prompt,.node-label{font-family:"M PLUS Rounded 1c","Noto Sans TC",sans-serif}
+.btn{border-radius:999px;border:2.5px solid var(--outline);box-shadow:0 5px 0 var(--outline);padding:14px 20px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--outline)}
+.btn:disabled{border-color:var(--line);box-shadow:0 5px 0 var(--line)}
+.btn.ghost{border-color:var(--outline);background:var(--card)}
+.btn.small{border-radius:999px}
+.hero{margin-top:10px}
+.mascot svg{display:block;filter:drop-shadow(0 6px 0 rgba(23,58,94,.14))}
+.bubble{border:2.5px solid var(--outline);border-radius:24px;box-shadow:0 4px 0 rgba(23,58,94,.16)}
+.bubble::before{border-left:2.5px solid var(--outline);border-bottom:2.5px solid var(--outline)}
+.stat-pill{border:2.5px solid var(--outline);border-radius:20px;box-shadow:0 3px 0 rgba(23,58,94,.16)}
+.goal-bar{background:var(--track);border:1.5px solid var(--outline);height:12px}
+.goal-bar>div{background:repeating-linear-gradient(45deg,var(--bell) 0 10px,#ffdf4d 10px 20px)}
+.mode-card{border:2.5px solid var(--outline);border-radius:26px;position:relative;overflow:hidden}
+.mode-card.review{background:linear-gradient(180deg,#ffc2d6,var(--door));box-shadow:0 5px 0 var(--outline);color:#5c1730}
+.mode-card.review::before{content:"";position:absolute;inset:10px;border:3px solid rgba(255,255,255,.75);border-radius:18px;pointer-events:none}
+.mode-card.review::after{content:"";position:absolute;right:18px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--bell);border:2.5px solid var(--outline)}
+.mode-card.review .btn{color:#b3004d}
+.mode-card.bedtime{background:
+  radial-gradient(2px 2px at 18% 24%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 78% 16%,#ffe98a 50%,transparent 51%),
+  radial-gradient(2px 2px at 62% 44%,#fff 50%,transparent 51%),
+  linear-gradient(180deg,#274b7a,var(--night));box-shadow:0 5px 0 var(--outline)}
+.mode-card .btn{position:relative;z-index:1;border-color:var(--outline);box-shadow:0 4px 0 var(--outline)}
+.mode-card h2,.mode-card p{position:relative;z-index:1}
+.gadget-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 22px}
+.gadget{background:var(--card);border:2.5px solid var(--outline);border-radius:20px;padding:10px 4px 8px;text-align:center;box-shadow:0 3px 0 rgba(23,58,94,.16)}
+.gadget svg{width:38px;height:38px;display:block;margin:0 auto 4px}
+.gadget .g-name{font-size:13.5px;font-weight:900;line-height:1.25}
+.gadget .g-sub{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.3}
+@media (max-width:380px){.gadget .g-sub{display:none}.gadget .g-name{font-size:12.5px}}
+.unit-bar{border:2.5px solid var(--outline);border-radius:24px;box-shadow:0 5px 0 var(--outline);position:relative;overflow:hidden;padding-bottom:22px}
+.unit-bar::after{content:"";position:absolute;right:22px;bottom:7px;width:64px;height:32px;background:#fff;border:2.5px solid var(--outline);border-radius:0 0 74px 74px}
+.unit-bar .xp{background:var(--red);border:2px solid #fff;position:relative;z-index:1}
+.path::before{content:"";position:absolute;top:16px;bottom:16px;left:50%;border-left:3px dashed #8fd0f5}
+@media (prefers-color-scheme: dark){.path::before{border-color:#2c5a84}}
+.node{width:72px;height:72px;border:2.5px solid var(--outline)}
+.node.done{background:#f7d9ae;box-shadow:0 6px 0 var(--outline)}
+.node.done svg{width:44px;height:44px}
+.node.now{background:var(--blue);box-shadow:0 6px 0 var(--outline)}
+.node.now svg{width:38px;height:38px}
+.node.now::after{color:var(--red-ink);border:2.5px solid var(--outline);border-radius:999px;box-shadow:0 3px 0 rgba(23,58,94,.2)}
+.node.lock{background:var(--track);box-shadow:0 6px 0 var(--line);border-color:var(--line)}
+.lesson-card,.srs-item,.review-item,.dialogue,.recall-card{border:2.5px solid var(--outline);border-radius:24px;box-shadow:0 3px 0 rgba(23,58,94,.14)}
+.recall-card{border-style:dashed;background:linear-gradient(180deg,var(--card),var(--blue-soft))}
+.chip{border:2px solid var(--outline);background:var(--card)}
+.switch input:checked ~ .rail{background:var(--blue)}
+.switch .rail{border:2px solid var(--outline)}
+.switch .knob{border:2px solid var(--outline);top:2px;left:2px}
+.switch input:checked ~ .knob{left:22px}
+.srs-item.due{border-color:var(--purple-dark);background:var(--purple-soft)}
+.dots i{border:1.5px solid var(--outline);background:var(--card)}
+.dots i.on{background:var(--bell)}
+.method-num{background:var(--blue);color:#fff;border:2px solid var(--outline)}
+@media (prefers-color-scheme: dark){.method-num{color:#fff}}
+/* 竹蜻蜓飛行進度 */
+.lesson-top{margin-top:16px}
+.progress{position:relative;overflow:visible;height:14px;border:2px solid var(--outline);background:
+  radial-gradient(16px 7px at 22% 50%,#fff 60%,transparent 61%),
+  radial-gradient(20px 8px at 68% 50%,#fff 60%,transparent 61%),var(--track)}
+@media (prefers-color-scheme: dark){.progress{background:var(--track)}}
+.progress>div{background:linear-gradient(90deg,#57c4f7,var(--blue));border-radius:999px}
+#progress-copter{position:absolute;top:-19px;left:0;width:38px;height:30px;transform:translateX(-50%);transition:left .45s ease;pointer-events:none;z-index:2}
+#progress-copter svg{width:38px;height:30px;display:block;overflow:visible}
+.copter-blades{transform-box:fill-box;transform-origin:center;animation:copter-spin .38s linear infinite}
+@keyframes copter-spin{0%{transform:scaleX(1)}50%{transform:scaleX(.18)}100%{transform:scaleX(1)}}
+.mascot-bell{transform-box:fill-box;transform-origin:50% 0;animation:bell-sway 2.6s ease-in-out infinite}
+@keyframes bell-sway{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+.speaker{border-radius:50%;border:2.5px solid var(--outline);box-shadow:0 5px 0 var(--outline)}
+.speaker:active{box-shadow:0 1px 0 var(--outline)}
+.mini-speaker{border-radius:50%;border:2px solid var(--outline);background:var(--bell);color:#7a5b00}
+.option,.match-item{border:2.5px solid var(--outline);border-radius:20px;box-shadow:0 3px 0 rgba(23,58,94,.25)}
+.option.selected,.match-item.selected{border-color:var(--outline);background:var(--blue-soft);color:var(--green-ink);box-shadow:0 3px 0 var(--outline)}
+.option.selected .key{border-color:var(--outline);color:var(--green-ink);background:var(--bell)}
+.match-item.done{border-color:var(--outline);background:#fff3bf;color:#7a5b00;box-shadow:0 3px 0 var(--outline)}
+.tile{border:2.5px solid var(--outline);border-radius:16px;box-shadow:0 3px 0 rgba(23,58,94,.25)}
+.tile.placed{border-color:var(--outline);background:var(--blue-soft);color:var(--green-ink);box-shadow:0 3px 0 var(--outline)}
+.bottom-bar{border-top:2.5px solid var(--outline)}
+.feedback{border-top:3px solid var(--outline)}
+.feedback.good{background:#fff3bf}
+.feedback.bad{background:var(--blue-soft)}
+@media (prefers-color-scheme: dark){.feedback.good{background:#4a3d08}}
+.fb-icon{width:54px;height:54px;border:2.5px solid var(--outline)}
+.fb-icon svg{width:36px;height:36px}
+.feedback.good .fb-title{color:#8a6400}
+@media (prefers-color-scheme: dark){.feedback.good .fb-title{color:var(--bell)}}
+.feedback.bad .fb-title{color:var(--green-ink)}
+.fb-xp{display:flex;align-items:center;gap:6px;color:#8a6400}
+@media (prefers-color-scheme: dark){.fb-xp{color:var(--bell)}}
+.fb-xp svg{width:34px;height:34px}
+.bell-shake{display:grid;place-items:center;transform-origin:50% 12%;animation:bell-shake .55s ease-in-out 3}
+@keyframes bell-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(24deg)}45%{transform:rotate(-20deg)}70%{transform:rotate(13deg)}88%{transform:rotate(-7deg)}}
+.modal{border:2.5px solid var(--outline);box-shadow:0 6px 0 rgba(23,58,94,.35)}
+.result-hero h2{color:var(--red);text-shadow:none}
+.stat{border:2.5px solid var(--outline);border-radius:20px;box-shadow:0 3px 0 rgba(23,58,94,.16)}
+.stat.xp .s-head{background:var(--bell);color:#7a5b00}
+.stat.acc .s-head{background:var(--blue)}
+.stat.stk .s-head{background:var(--red)}
+.next-review{border:2.5px solid var(--outline);border-radius:20px}
+.next-tease{border:2.5px dashed var(--outline);border-radius:20px;background:var(--card)}
+@media (prefers-reduced-motion: reduce){.copter-blades,.mascot-bell,.bell-shake{animation:none}}
 </style>
 </head>
 <body>
@@ -381,16 +500,24 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
   <div class="mode-grid">
     <section class="mode-card review">
       <div class="m-icon" id="icon-review" aria-hidden="true"></div>
-      <h2>今日到期複習</h2>
+      <h2>任意門・到期複習</h2>
       <p id="due-desc"></p>
       <button class="btn small" id="btn-review" type="button">開始複習</button>
     </section>
     <section class="mode-card bedtime">
       <div class="m-icon" id="icon-bedtime" aria-hidden="true"></div>
-      <h2>睡前複習</h2>
+      <h2>竹蜻蜓・睡前複習</h2>
       <p>睡前 3 分鐘，把今天學的句子再想一遍。學完接著睡，記憶鞏固效果最好。</p>
       <button class="btn small" id="btn-bedtime" type="button">開始睡前複習</button>
     </section>
+  </div>
+
+
+  <div class="gadget-strip" aria-label="學習道具">
+    <div class="gadget"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="4" fill="#f8a5c2" stroke="#173a5e" stroke-width="2.5"/><rect x="16" y="10" width="16" height="28" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="34" cy="25" r="3" fill="#ffd400" stroke="#173a5e" stroke-width="2"/></svg><div class="g-name">任意門</div><div class="g-sub">直達複習</div></div>
+    <div class="gadget"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="copter-blades"><ellipse cx="24" cy="8" rx="19" ry="4" fill="#ffd400" stroke="#173a5e" stroke-width="2"/></g><rect x="22.5" y="9" width="3" height="8" fill="#8a97a5"/><path d="M10 32a14 14 0 0 1 28 0z" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/><circle cx="24" cy="36" r="5" fill="#e60012" stroke="#173a5e" stroke-width="2"/></svg><div class="g-name">竹蜻蜓</div><div class="g-sub">飛行進度</div></div>
+    <div class="gadget"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16a9 9 0 1 1 5-15h14a9 9 0 1 1 5 15v24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#f7d9ae" stroke="#b5762a" stroke-width="3"/><path d="M17 20h14M17 27h14M17 34h9" stroke="#b5762a" stroke-width="2.5" stroke-linecap="round"/></svg><div class="g-name">記憶麵包</div><div class="g-sub">間隔記憶</div></div>
+    <div class="gadget"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="12" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/><path d="M14 22h20a10 10 0 0 1-20 0z" fill="#fff" stroke="#173a5e" stroke-width="2.5"/></svg><div class="g-name">四次元口袋</div><div class="g-sub">收藏句子</div></div>
   </div>
 
   <div class="unit-bar">
@@ -455,7 +582,7 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
   </section>
 
   <section class="section">
-    <h2>句子複習進度</h2>
+    <h2>四次元口袋裡的句子</h2>
     <p id="srs-desc">答對的句子隔天、3 天、7 天後再出現；答錯的很快就會回來找你。圓點越多，記得越牢。</p>
     <div class="srs-list" id="srs-list"></div>
   </section>
@@ -467,7 +594,7 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
       <div class="method-row"><div class="method-num">1</div><div>
         <h3>主動回想</h3><p>遮住答案先自己想、自己說，再揭曉。「想起來」一次，勝過重看十次。</p></div></div>
       <div class="method-row"><div class="method-num">2</div><div>
-        <h3>間隔複習</h3><p>每個句子記住你答對幾次，快忘記時才再出現。答錯縮短間隔，答對拉長。</p></div></div>
+        <h3>記憶麵包・間隔複習</h3><p>每個句子記住你答對幾次，快忘記時才再出現。答錯縮短間隔，答對拉長。</p></div></div>
       <div class="method-row"><div class="method-num">3</div><div>
         <h3>開口跟讀</h3><p>聽一句、馬上跟著念出聲。跟不上就慢速重播，練到嘴巴比腦袋快。</p></div></div>
       <div class="method-row"><div class="method-num">4</div><div>
@@ -489,6 +616,7 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
     <button class="close-x" id="btn-quit" type="button" aria-label="離開這一課">✕</button>
     <div class="progress" role="progressbar" aria-label="課程進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
       <div id="progress-fill"></div>
+      <div id="progress-copter" aria-hidden="true"><svg viewBox="0 0 48 38"><g class="copter-blades"><ellipse cx="24" cy="6" rx="21" ry="4" fill="#ffd400" stroke="#173a5e" stroke-width="2"/></g><rect x="22.5" y="7" width="3" height="7" fill="#8a97a5"/><circle cx="24" cy="25" r="12" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/><ellipse cx="24" cy="28" rx="8.5" ry="7" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#e60012" stroke="#173a5e" stroke-width="1.6"/></svg></div>
     </div>
     <div class="streak" id="streak-box" hidden></div>
     <div class="mode-tag" id="mode-tag" hidden></div>
@@ -565,52 +693,73 @@ body.mode-bedtime .q-kind, body.mode-review .q-kind{color:var(--purple-dark)}
 var ICON = {
   heart:'<svg viewBox="0 0 24 24" fill="#ff4b4b" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>',
   flame:'<svg viewBox="0 0 24 24" fill="#ff9600" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-2 6.4C8.7 9.8 7.5 11.2 7.5 13a4.5 4.5 0 0 0 9 0c0-1.2-.5-2.2-1.1-3.1-.3 1-.9 1.7-1.9 2.1.6-2.9.1-6.6-1.5-10zM12 22a7 7 0 0 1-7-7c0-2.8 1.6-4.9 3.1-6.7C9.7 6.4 11 4.6 11 2c3.4 1.8 8 6.3 8 13a7 7 0 0 1-7 7z"/></svg>',
-  bolt:'<svg viewBox="0 0 24 24" fill="#ffc800" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="#ffd400" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>',
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>',
   cross:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
   lock:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V8a5 5 0 0 0-5-5zm-3 8V8a3 3 0 1 1 6 0v3H9z"/></svg>',
   speaker:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4z"/><path d="M16 8.8a4.4 4.4 0 0 1 0 6.4M18.4 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>',
-  list:'<svg viewBox="0 0 24 24" fill="none" stroke="#1cb0f6" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.6" fill="#1cb0f6" stroke="none"/><circle cx="4" cy="12" r="1.6" fill="#1cb0f6" stroke="none"/><circle cx="4" cy="18" r="1.6" fill="#1cb0f6" stroke="none"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="#00a0e9" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.6" fill="#00a0e9" stroke="none"/><circle cx="4" cy="12" r="1.6" fill="#00a0e9" stroke="none"/><circle cx="4" cy="18" r="1.6" fill="#00a0e9" stroke="none"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="#ffc800" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 1 0 11 11z"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></svg>',
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="#ff9600" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
-  target:'<svg viewBox="0 0 24 24" fill="none" stroke="#ce82ff" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="#ce82ff" stroke="none"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="#f472a0" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="#f472a0" stroke="none"/></svg>',
+  bell:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#ffd400" stroke="#173a5e" stroke-width="3"/><path d="M9 19h30" stroke="#173a5e" stroke-width="3"/><circle cx="24" cy="31" r="4" fill="#173a5e"/><path d="M24 35v6" stroke="#173a5e" stroke-width="3" stroke-linecap="round"/></svg>',
+  dorayaki:'<svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="18" ry="13" fill="#c97e35" stroke="#8a5218" stroke-width="2.5"/><ellipse cx="24" cy="22" rx="18" ry="13" fill="#f2c078" stroke="#8a5218" stroke-width="2.5"/><ellipse cx="18" cy="18" rx="6" ry="3.4" fill="#ffe1ae"/></svg>',
+  door:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="4" width="26" height="40" rx="4" fill="#fff" stroke="#5c1730" stroke-width="2.5"/><rect x="17" y="10" width="14" height="28" rx="3" fill="none" stroke="#f472a0" stroke-width="2.5"/><circle cx="33" cy="25" r="3" fill="#ffd400" stroke="#5c1730" stroke-width="2"/></svg>',
+  pocket:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="12" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/><path d="M14 22h20a10 10 0 0 1-20 0z" fill="#fff" stroke="#173a5e" stroke-width="2.5"/></svg>',
   mic:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0h-2a4.5 4.5 0 0 1-9 0h-2zM11 18.5h2V22h-2z"/></svg>'
 };
 
-/* ================= mascot (custom parrot) ================= */
+/* ================= mascot（藍色機器貓：紅領結・黃鈴鐺・四次元口袋・竹蜻蜓） ================= */
 function mascotSVG(mood, size){
-  var eyes, brows = "";
+  var eyes, brows = "", mouth;
   if(mood === "happy"){
-    eyes = '<path d="M38 52 q6 -7 12 0" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>'
-         + '<path d="M70 52 q6 -7 12 0" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>';
+    eyes = '<path d="M42 38 q6 -7 12 0" fill="none" stroke="#173a5e" stroke-width="3.6" stroke-linecap="round"/>'
+         + '<path d="M66 38 q6 -7 12 0" fill="none" stroke="#173a5e" stroke-width="3.6" stroke-linecap="round"/>';
+    mouth = '<path d="M46 57 q14 13 28 0 q-3 12 -14 12 q-11 0 -14 -12z" fill="#8c2b2b" stroke="#173a5e" stroke-width="2.4"/>';
   } else if(mood === "sad"){
-    eyes = '<circle cx="44" cy="54" r="4.5" fill="#2b2b2b"/><circle cx="76" cy="54" r="4.5" fill="#2b2b2b"/>';
-    brows = '<path d="M36 42 l14 5" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>'
-          + '<path d="M84 42 l-14 5" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>';
+    eyes = '<ellipse cx="51" cy="37" rx="7" ry="10" fill="#fff" stroke="#173a5e" stroke-width="2.4"/>'
+         + '<ellipse cx="69" cy="37" rx="7" ry="10" fill="#fff" stroke="#173a5e" stroke-width="2.4"/>'
+         + '<circle cx="51" cy="41" r="3" fill="#173a5e"/><circle cx="69" cy="41" r="3" fill="#173a5e"/>';
+    brows = '<path d="M42 24 l13 5" stroke="#173a5e" stroke-width="3.4" stroke-linecap="round"/>'
+          + '<path d="M78 24 l-13 5" stroke="#173a5e" stroke-width="3.4" stroke-linecap="round"/>';
+    mouth = '<path d="M50 64 q10 -6 20 0" fill="none" stroke="#173a5e" stroke-width="3" stroke-linecap="round"/>';
   } else if(mood === "sleepy"){
-    eyes = '<path d="M38 52 q6 5 12 0" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>'
-         + '<path d="M70 52 q6 5 12 0" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>';
+    eyes = '<path d="M43 38 q6 5 12 0" fill="none" stroke="#173a5e" stroke-width="3.6" stroke-linecap="round"/>'
+         + '<path d="M65 38 q6 5 12 0" fill="none" stroke="#173a5e" stroke-width="3.6" stroke-linecap="round"/>';
+    mouth = '<circle cx="60" cy="61" r="4" fill="none" stroke="#173a5e" stroke-width="2.8"/>';
   } else {
-    eyes = '<circle cx="44" cy="52" r="5" fill="#2b2b2b"/><circle cx="76" cy="52" r="5" fill="#2b2b2b"/>'
-         + '<circle cx="46" cy="50" r="1.8" fill="#fff"/><circle cx="78" cy="50" r="1.8" fill="#fff"/>';
+    eyes = '<ellipse cx="51" cy="37" rx="7" ry="10" fill="#fff" stroke="#173a5e" stroke-width="2.4"/>'
+         + '<ellipse cx="69" cy="37" rx="7" ry="10" fill="#fff" stroke="#173a5e" stroke-width="2.4"/>'
+         + '<circle cx="53" cy="39" r="3.2" fill="#173a5e"/><circle cx="67" cy="39" r="3.2" fill="#173a5e"/>'
+         + '<circle cx="54.2" cy="37.8" r="1.1" fill="#fff"/><circle cx="68.2" cy="37.8" r="1.1" fill="#fff"/>';
+    mouth = '<path d="M43 56 q17 14 34 0" fill="none" stroke="#173a5e" stroke-width="3" stroke-linecap="round"/>';
   }
-  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" role="img" aria-label="小綠老師">'
-    + '<path d="M28 92 q-14 10 -10 22 q12 -2 18 -12z" fill="#1cb0f6"/>'
-    + '<path d="M92 92 q14 10 10 22 q-12 -2 -18 -12z" fill="#ce82ff"/>'
-    + '<ellipse cx="60" cy="66" rx="40" ry="44" fill="#58cc02"/>'
-    + '<ellipse cx="60" cy="82" rx="24" ry="26" fill="#d7ffb8"/>'
-    + '<path d="M22 62 q-12 18 2 34 q10 -16 6 -32z" fill="#46a302"/>'
-    + '<path d="M98 62 q12 18 -2 34 q-10 -16 -6 -32z" fill="#46a302"/>'
-    + '<path d="M52 24 q-4 -14 8 -20 q2 12 -2 20z" fill="#ffc800"/>'
-    + '<path d="M64 22 q4 -13 15 -15 q-1 12 -8 18z" fill="#ff9600"/>'
-    + '<circle cx="44" cy="52" r="13" fill="#fff"/><circle cx="76" cy="52" r="13" fill="#fff"/>'
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" role="img" aria-label="小叮噹風格的藍色機器貓老師">'
+    + '<ellipse cx="24" cy="88" rx="11" ry="15" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5" transform="rotate(24 24 88)"/>'
+    + '<ellipse cx="96" cy="88" rx="11" ry="15" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5" transform="rotate(-24 96 88)"/>'
+    + '<circle cx="17" cy="100" r="8" fill="#fff" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<circle cx="103" cy="100" r="8" fill="#fff" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<ellipse cx="42" cy="113" rx="13" ry="6" fill="#fff" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<ellipse cx="78" cy="113" rx="13" ry="6" fill="#fff" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<ellipse cx="60" cy="90" rx="29" ry="25" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<ellipse cx="60" cy="94" rx="20" ry="18" fill="#fff"/>'
+    + '<path d="M44 90 h32 a16 13 0 0 1 -32 0z" fill="#fff" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<circle cx="60" cy="45" r="34" fill="#00a0e9" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<ellipse cx="60" cy="52" rx="27" ry="23" fill="#fff"/>'
     + eyes + brows
-    + '<path d="M48 62 q12 -6 24 0 q-3 12 -12 14 q-9 -2 -12 -14z" fill="#ff9600"/>'
-    + '<path d="M52 74 q8 4 16 0 q-2 7 -8 8 q-6 -1 -8 -8z" fill="#e07f00"/>'
-    + '<ellipse cx="44" cy="112" rx="9" ry="4.5" fill="#ff9600"/>'
-    + '<ellipse cx="76" cy="112" rx="9" ry="4.5" fill="#ff9600"/>'
+    + '<circle cx="60" cy="48" r="5.5" fill="#e60012" stroke="#173a5e" stroke-width="2.2"/>'
+    + '<circle cx="58" cy="46" r="1.7" fill="#ffb3ba"/>'
+    + '<path d="M60 53 v6" stroke="#173a5e" stroke-width="2.6" stroke-linecap="round"/>'
+    + mouth
+    + '<path d="M34 50 L16 46 M34 56 L17 56 M35 62 L19 67 M86 50 L104 46 M86 56 L103 56 M85 62 L101 67" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round"/>'
+    + '<path d="M31 71 q29 13 58 0 l0 9 q-29 13 -58 0z" fill="#e60012" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<g class="mascot-bell"><circle cx="60" cy="86" r="8" fill="#ffd400" stroke="#173a5e" stroke-width="2.5"/>'
+    + '<path d="M53 83 h14" stroke="#173a5e" stroke-width="2.2"/><circle cx="60" cy="90" r="2" fill="#173a5e"/>'
+    + '<path d="M60 92 v4" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round"/></g>'
+    + '<rect x="58.4" y="4" width="3.2" height="9" fill="#8a97a5"/>'
+    + '<g class="copter-blades"><ellipse cx="60" cy="5" rx="30" ry="4.6" fill="#ffd400" stroke="#173a5e" stroke-width="2"/></g>'
     + '</svg>';
 }
 
@@ -1057,6 +1206,7 @@ function startSession(mode){
 function renderTop(){
   var pct = S.total ? Math.round(S.done / S.total * 100) : 0;
   $("progress-fill").style.width = pct + "%";
+  $("progress-copter").style.left = pct + "%";
   $("progress-bar").setAttribute("aria-valuenow", pct);
   var hb = $("hearts-box"), tag = $("mode-tag");
   if(S.mode === "lesson"){
@@ -1437,27 +1587,27 @@ function showFeedback(correct, correctText, gained, kind){
   var item = q.itemId ? ITEM[q.itemId] : null;
   fb.className = "feedback show " + (correct ? "good" : "bad");
   $("fb-icon").innerHTML = correct
-    ? '<span style="color:var(--green);display:grid;place-items:center">' + ICON.check + '</span>'
-    : '<span style="color:var(--red);display:grid;place-items:center">' + ICON.cross + '</span>';
-  var praise = ["答對了！", "太棒了！", "就是這樣！", "厲害喔！"];
-  if(kind === "shadow") praise = ["跟得上，嘴巴記住了！", "念出來了，太棒了！"];
-  if(kind === "recall") praise = ["想起來了！這就是主動回想", "自己想出來的，記最牢！"];
+    ? '<span class="bell-shake">' + ICON.bell + '</span>'
+    : '<span style="display:grid;place-items:center">' + ICON.pocket + '</span>';
+  var praise = ["叮鈴鈴，答對了！", "太棒了，銅鑼燒獎勵！", "就是這樣！", "鈴鐺搖起來了，厲害喔！"];
+  if(kind === "shadow") praise = ["跟得上，嘴巴記住了！", "念出來了，銅鑼燒獎勵！"];
+  if(kind === "recall") praise = ["想起來了！記憶麵包生效", "自己想出來的，記最牢！"];
   $("fb-title").textContent = correct
     ? praise[Math.floor(Math.random() * praise.length)] + (S.streak >= 3 ? " 連勝 " + S.streak + " 題！" : "")
-    : (kind === "shadow" ? "沒關係，慢速再練" : kind === "recall" ? "想不起來很正常" : "差一點點");
-  $("fb-xp").textContent = correct ? "+" + gained + " XP" : "";
+    : (kind === "shadow" ? "沒關係，慢速再跟一次" : kind === "recall" ? "想不起來很正常" : "沒關係，我們慢慢來");
+  $("fb-xp").innerHTML = correct ? ICON.dorayaki + "<span>+" + gained + " XP</span>" : "";
   var body = "";
   if(!correct && correctText) body += "正確答案：" + correctText + "　";
   if(q.blind && S.blind && q.audioText) body += "剛才聽到的是「" + q.audioText + "」。";
   body += q.explain || (item ? item.note : "");
-  if(!correct) body += " 這題會排到最後再練一次，這個句子也會很快再出現複習。";
+  if(!correct) body += " 別擔心，這題會排到最後再練一次，句子也會很快再從口袋裡出現，陪你記牢。";
   if(correct && item && store.items[item.id]){
     var lbl = dueLabel(item);
     body += "（下次複習：" + lbl.text.replace("複習", "") + "）";
   }
   $("fb-body").textContent = body;
   $("fb-others").textContent = q.others || "";
-  $("btn-continue").className = "btn" + (correct ? "" : " red");
+  $("btn-continue").className = "btn" + (correct ? " red" : "");
   $("btn-continue").textContent = "繼續";
   $("check-bar").style.visibility = "hidden";
 }
@@ -1471,7 +1621,7 @@ function onContinue(){
   if(S.mode === "lesson" && S.hearts <= 0){
     showModal({
       mood: "sad",
-      title: "愛心用完了",
+      title: "口袋裡的愛心用完了",
       body: "沒關係，答錯本來就是學習的一部分。補滿愛心，我們把剛才錯的題目再練一次就好。",
       ok: "補滿愛心，繼續",
       cancel: "先回課程地圖",
@@ -1499,7 +1649,7 @@ function finishSession(){
   var bedtime = S.mode === "bedtime";
   $("result-mascot").innerHTML = mascotSVG(bedtime ? "sleepy" : "happy", 150);
   $("result-title").textContent =
-    bedtime ? "睡前複習完成" : S.mode === "review" ? "複習完成！" : "課程完成！";
+    bedtime ? "竹蜻蜓送你去睡覺" : S.mode === "review" ? "任意門複習完成！" : "太棒了，銅鑼燒獎勵到手！";
   var mins = Math.floor(seconds / 60), secs = seconds % 60;
   var timeText = mins > 0 ? mins + " 分 " + secs + " 秒" : secs + " 秒";
   $("result-sub").textContent = bedtime
@@ -1542,7 +1692,7 @@ function confetti(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var cv = $("confetti"), ctx = cv.getContext("2d");
   cv.width = innerWidth; cv.height = innerHeight; cv.hidden = false;
-  var colors = ["#58cc02","#1cb0f6","#ffc800","#ff9600","#ce82ff","#ff4b4b"];
+  var colors = ["#00a0e9","#ffffff","#ffd400","#e60012","#f8a5c2","#57c4f7"];
   var parts = [];
   for(var i = 0; i < 130; i++){
     parts.push({
@@ -1597,13 +1747,13 @@ function renderHome(){
   var bubbleMain, bubbleSub;
   if(due.length){
     bubbleMain = greet + " Ching！有 " + due.length + " 個句子今天到期複習。";
-    bubbleSub = "先複習到期句子（約 " + Math.max(1, Math.round(due.length * 0.4)) + " 分鐘），再上新課，記憶最牢。";
+    bubbleSub = "打開任意門，先複習到期句子（約 " + Math.max(1, Math.round(due.length * 0.4)) + " 分鐘），再上新課，記憶最牢。";
   } else if(store.daily.xp >= DAILY_GOAL_XP){
     bubbleMain = "今天目標達成了，連勝 " + store.streakDays + " 天！";
-    bubbleSub = "想多練就上新課，或睡前再用 3 分鐘複習一輪。";
+    bubbleSub = "獎勵一顆銅鑼燒！想多練就上新課，或睡前搭竹蜻蜓複習 3 分鐘。";
   } else {
     bubbleMain = greet + " Ching！今天練「機場登機」。";
-    bubbleSub = "約 5 分鐘：聽力、拼句、情境對話、主動回想、開口跟讀都有。";
+    bubbleSub = "從四次元口袋拿出道具，約 5 分鐘：聽力、拼句、情境對話、主動回想、開口跟讀都有。";
   }
   $("home-bubble").innerHTML = esc(bubbleMain) + "<small>" + esc(bubbleSub) + "</small>";
 
@@ -1654,10 +1804,10 @@ function renderHome(){
 
 /* ================= wiring ================= */
 $("home-mascot").innerHTML = mascotSVG("normal", 104);
-$("icon-review").innerHTML = ICON.refresh;
+$("icon-review").innerHTML = ICON.door;
 $("icon-bedtime").innerHTML = ICON.moon;
-document.querySelectorAll(".node.done").forEach(function(n){ n.innerHTML = ICON.check; });
-document.querySelectorAll(".node.now").forEach(function(n){ n.innerHTML = ICON.star; });
+document.querySelectorAll(".node.done").forEach(function(n){ n.innerHTML = ICON.dorayaki; });
+document.querySelectorAll(".node.now").forEach(function(n){ n.innerHTML = ICON.bell; });
 document.querySelectorAll(".node.lock").forEach(function(n){ n.innerHTML = ICON.lock; });
 
 $("opt-blind").checked = !!store.settings.blind;
