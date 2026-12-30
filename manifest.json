@@ -1,16 +1,1 @@
-{
-  "name": "多鄰國網頁版客製化",
-  "short_name": "旅遊英文",
-  "description": "客製化多鄰國式旅遊英文學習",
-  "lang": "zh-Hant",
-  "start_url": ".",
-  "scope": ".",
-  "display": "standalone",
-  "background_color": "#131f24",
-  "theme_color": "#58cc02",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+{"background_color":"#e3f2fd","description":"學旅遊外語：多鄰國式旅遊英文與日文學習，小叮噹陪你練機場登機、主動回想、間隔複習、跟讀、睡前複習","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"lang":"zh-Hant","name":"學旅遊外語","scope":".","short_name":"學旅遊外語","start_url":".","theme_color":"#039be5"}
