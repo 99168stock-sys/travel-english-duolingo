@@ -567,6 +567,10 @@ button:focus-visible,.mini-speaker:focus-visible{outline:3px solid var(--outline
 .teach-phon{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
 .phon-pill{border:2px solid var(--line);background:var(--blue-soft);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15.5px}
 .phon-pill .lab{color:var(--muted);font-size:12px;margin-right:6px}
+/* 近似音注音直式：子音＋母音結合唸的音，上下組合顯示（像臺灣注音） */
+.zy{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;line-height:1.08;margin:0 1.5px;font-size:.8em;font-weight:900}
+.zy>span{display:block}
+.phon-pill{display:inline-flex;align-items:center}
 .chunk-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
 .chunk{border:2.5px solid var(--outline);background:var(--bg);color:var(--ink);border-radius:16px;padding:10px 14px;min-height:48px;min-width:48px;text-align:center;box-shadow:0 3px 0 rgba(23,58,94,.25)}
 .chunk:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(23,58,94,.25)}
@@ -1048,7 +1052,7 @@ mark.key-hl{background:#fff3bf;color:#7a5b00;border-radius:6px;padding:0 4px;fon
         <button type="button" class="switch" id="opt-kk" role="switch" aria-checked="false" aria-label="顯示 KK 音標"><span class="rail"></span><span class="knob"></span></button>
       </div>
       <div class="toggle-row compact">
-        <div><div class="t1">顯示近似音</div><div class="t2">中文＋注音拼讀輔助</div></div>
+        <div><div class="t1">顯示近似音</div><div class="t2">子音＋母音上下組合（注音直式，如ㄊ在上、ㄞ在下）</div></div>
         <button type="button" class="switch" id="opt-near" role="switch" aria-checked="false" aria-label="顯示近似音"><span class="rail"></span><span class="knob"></span></button>
       </div>
       <div class="toggle-row compact">
@@ -2492,6 +2496,12 @@ function shuffle(a){
   return a;
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+/* 近似音顯示：連續注音（子音＋母音結合唸，如ㄊㄞ、ㄆㄌㄧ）改上下組合，像臺灣注音直式；單一注音與中文字照常橫排 */
+function nearHTML(str){
+  return esc(str).replace(/[\u3105-\u3129\u31A0-\u31BA]{2,}/g, function(m){
+    return '<span class="zy" aria-label="' + m + '">' + m.split("").map(function(c){ return "<span>" + c + "</span>"; }).join("") + "</span>";
+  });
+}
 function cloneQ(q, uid){
   var c = {};
   for(var k in q) c[k] = q[k];
@@ -2511,14 +2521,14 @@ function phonLine(item, opts){
   opts = opts || {};
   var parts = [];
   if(store.settings.showKK && !opts.hideKK) parts.push('<span class="kk">' + esc(itemKK(item)) + '</span>');
-  if(store.settings.showNear && !opts.hideNear) parts.push(esc(itemNear(item)));
+  if(store.settings.showNear && !opts.hideNear) parts.push(nearHTML(itemNear(item)));
   return parts.join("｜");
 }
 function wordPhonLine(w, opts){
   opts = opts || {};
   var parts = [];
   if(store.settings.showKK && !opts.hideKK) parts.push('<span class="kk">[' + esc(w.kk) + ']</span>');
-  if(store.settings.showNear && !opts.hideNear) parts.push(esc(w.near));
+  if(store.settings.showNear && !opts.hideNear) parts.push(nearHTML(w.near));
   return parts.join("｜");
 }
 
@@ -3277,9 +3287,9 @@ function optionHTML(o, pos, q){
   if(!mask && (o.kk || o.near)){
     var parts = [];
     if(store.settings.showKK && o.kk) parts.push('<span class="kk">' + esc(o.kk) + '</span>');
-    if(store.settings.showNear && o.near && !q.hideNear) parts.push(esc(o.near));
+    if(store.settings.showNear && o.near && !q.hideNear) parts.push(nearHTML(o.near));
     if(q.hideNear && store.settings.showNear && o.near){
-      parts.push('<span class="expand-near" role="button" tabindex="0" data-expand="' + pos + '">展開近似音</span><span hidden data-near="' + pos + '">' + esc(o.near) + '</span>');
+      parts.push('<span class="expand-near" role="button" tabindex="0" data-expand="' + pos + '">展開近似音</span><span hidden data-near="' + pos + '">' + nearHTML(o.near) + '</span>');
     }
     if(parts.length) phon = '<span class="opt-phon">' + parts.join("｜") + '</span>';
   }
@@ -3311,7 +3321,7 @@ function teachHTML(q){
   html += '<div class="teach-phon">';
   if(store.settings.showKK) html += '<span class="phon-pill"><span class="lab">'
     + (LANG === "ja" ? "羅馬字" : "KK") + '</span>[' + esc(w.kk) + ']</span>';
-  if(store.settings.showNear) html += '<span class="phon-pill"><span class="lab">近似音</span>' + esc(w.near) + '</span>';
+  if(store.settings.showNear) html += '<span class="phon-pill"><span class="lab">近似音</span>' + nearHTML(w.near) + '</span>';
   html += '</div>'
     + '<div class="chunk-row" aria-label="逐字母拆聲音">';
   w.chunks.forEach(function(c, i){
@@ -3319,7 +3329,7 @@ function teachHTML(q){
     var focus = FOCUS_CHUNK[q.word] === i;
     html += '<button type="button" class="chunk' + (focus ? " focus" : "") + '" data-chunk="' + esc(c[0]) + '">'
       + '<span class="c-en">' + esc(c[0]) + '</span>'
-      + '<span class="c-snd">' + esc(c[1]) + '</span>'
+      + '<span class="c-snd">' + nearHTML(c[1]) + '</span>'
       + (focus ? '<span class="c-focus">👀 注意這個音</span>' : "") + '</button>';
   });
   html += '</div><p class="replay-note">點每一塊，聽那一塊的聲音，再拼起來唸</p>';
@@ -3661,7 +3671,7 @@ function bindQuestion(q, item){
       var ht = $("blind2-hint-text");
       ht.hidden = false;
       ht.innerHTML = "提示：第一個字是 <b class='en'>" + esc(WORDS[first].kana || first) + "</b> ["
-        + esc(WORDS[first].kk) + "]｜" + esc(WORDS[first].near)
+        + esc(WORDS[first].kk) + "]｜" + nearHTML(WORDS[first].near)
         + "，整句 " + item.words.length + " 個字。";
       speak(WORDS[first].kana || first, 0.8, null);
     });
@@ -4146,7 +4156,7 @@ function renderHome(){
       + '<div class="ex">' + g.ex.map(function(k){
           var w = WORDS[k];
           return '<button type="button" class="ex-chip en" data-say="' + esc(k) + '">'
-            + esc(w.kana || k) + ' <small>[' + esc(w.kk) + '] ' + esc(w.near) + '</small></button>';
+            + esc(w.kana || k) + ' <small>[' + esc(w.kk) + '] ' + nearHTML(w.near) + '</small></button>';
         }).join("") + '</div></div>';
   }).join("");
   $("guide-list").querySelectorAll("[data-say]").forEach(function(btn){
@@ -4857,7 +4867,7 @@ function bindDialogueComplete(q){
       info.hidden = false;
       info.innerHTML = esc(w.kana || key)
         + (store.settings.showKK ? " [" + esc(w.kk) + "]" : "")
-        + (store.settings.showNear ? "｜" + esc(w.near) : "")
+        + (store.settings.showNear ? "｜" + nearHTML(w.near) : "")
         + "＝" + esc(w.zh);
       speak(w.kana || key, 0.85, btn);
     });
@@ -4967,7 +4977,7 @@ function renderSoundDetail(){
   $("sound-detail").innerHTML =
     '<div class="sound-detail"><div class="d-top"><span class="d-sym">' + esc(it.sym) + '</span>'
     + '<div><div class="d-word en">' + esc(it.word) + '（' + esc(it.zh) + '）</div>'
-    + '<div class="d-sub">' + (ja ? "羅馬字 " + esc(it.ex) + "・近似音 " + esc(it.near)
+    + '<div class="d-sub">' + (ja ? "羅馬字 " + esc(it.ex) + "・近似音 " + nearHTML(it.near)
                                   : "KK [" + esc(it.sym) + "]・旅遊例字")
     + '・已聽 ' + n + ' 次' + (n >= 5 ? "（進度滿格）" : "（聽滿 5 次滿格）")
     + (book ? '・在錯題本裡（錯 ' + book.count + ' 次，連對 ' + book.streak + '/2）' : "")
