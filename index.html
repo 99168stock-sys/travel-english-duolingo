@@ -1052,7 +1052,7 @@ mark.key-hl{background:#fff3bf;color:#7a5b00;border-radius:6px;padding:0 4px;fon
         <button type="button" class="switch" id="opt-kk" role="switch" aria-checked="false" aria-label="顯示 KK 音標"><span class="rail"></span><span class="knob"></span></button>
       </div>
       <div class="toggle-row compact">
-        <div><div class="t1">顯示近似音</div><div class="t2">子音＋母音上下組合（注音直式，如ㄊ在上、ㄞ在下）</div></div>
+        <div><div class="t1">顯示近似音</div><div class="t2">子音＋母音上下組合（注音直式，如ㄊ在上、ㄞ在下），不用括號與斜線</div></div>
         <button type="button" class="switch" id="opt-near" role="switch" aria-checked="false" aria-label="顯示近似音"><span class="rail"></span><span class="knob"></span></button>
       </div>
       <div class="toggle-row compact">
@@ -1339,7 +1339,7 @@ var AUDIO_DATA = {
 };
 
 /* ================= 單字教學資料 =================
-每個字：音節切法與重音（大寫=重音）、[KK 音標]、近似音（=重音拼讀、/ 分隔音節）、
+每個字：音節切法與重音（大寫=重音）、[KK 音標]、近似音（顯示時拿掉括號與斜線，結合音上下組合）、
 逐字母拆聲音、自然發音規則、同家族與例外、複合字拆積木。
 近似音規則：æ 偏ㄚ、ɛ=ㄝ、ɪ 短ㄧ、s=ㄙ、z=ㄗ，pl/pr 連著唸不加母音。 */
 var WORDS = {
@@ -1515,7 +1515,7 @@ family:"is 是、it 它，差在尾巴ㄗ和特。"},
 here:{zh:"這裡；給你（Here you go.）",syl:"HERE",kk:"hɪr",near:"【ㄏㄧ】爾",
 chunks:[["h","ㄏ"],["ere","ㄧ爾"]],
 rule:"Here you go. 整塊＝給你／拿去吧，遞東西給對方時說。",
-family:"Here you go. [hɪr][ju][go]｜【ㄏㄧ】爾/優/勾，遞護照、登機證時最常用。"},
+family:"Here you go. [hɪr][ju][go]｜ㄏㄧ爾優勾，遞護照、登機證時最常用。"},
 go:{zh:"去；給（Here you go.）",syl:"GO",kk:"go",near:"【勾】",
 chunks:[["g","ㄍ"],["o","ㄡ"]],
 rule:"o 唸「ㄡ」。Here you go.＝給你。",
@@ -1778,7 +1778,7 @@ function minimalQuestion(pairIdx, pairs){
   return {type:"choice", listening:true, kind:"易混音對比・高變異聽辨", prompt:"仔細聽，你聽到的是哪一個字？",
     itemId:null, audio:null, audioText:target.w, words:[target.w],
     pureBlind:true, noReveal:true, varyVoice:true, options:opts,
-    phonText:target.w + " [" + target.kk + "]｜" + target.near + "＝" + target.zh,
+    phonText:target.w + " [" + target.kk + "]｜" + nearText(target.near) + "＝" + target.zh,
     explain:pair.note,
     others:"兩個字的意思：" + pair.a.w + "＝" + pair.a.zh + "；" + pair.b.w + "＝" + pair.b.zh + "。"};
 }
@@ -2496,11 +2496,23 @@ function shuffle(a){
   return a;
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-/* 近似音顯示：連續注音（子音＋母音結合唸，如ㄊㄞ、ㄆㄌㄧ）改上下組合，像臺灣注音直式；單一注音與中文字照常橫排 */
+/* 近似音顯示：拿掉【】括號與／斜線；連續注音（子音＋母音結合唸，如ㄊㄞ、ㄆㄌㄧ）改上下組合，像臺灣注音直式；單一注音與中文字照常橫排，（拉長）等說明保留 */
+function nearText(str){ return String(str == null ? "" : str).replace(/[【】\/]/g, ""); }
 function nearHTML(str){
-  return esc(str).replace(/[\u3105-\u3129\u31A0-\u31BA]{2,}/g, function(m){
+  /* 括號與斜線只當分組邊界、不顯示：【ㄆㄌㄧ】ㄗ 的ㄗ不併入上下組合，【ㄨㄞ】/ㄈㄞ 分兩組上下組合 */
+  function stack(m){
     return '<span class="zy" aria-label="' + m + '">' + m.split("").map(function(c){ return "<span>" + c + "</span>"; }).join("") + "</span>";
-  });
+  }
+  function plain(t){
+    return esc(t).replace(/[\u3105-\u3129\u31A0-\u31BA]{2,}/g, stack);
+  }
+  var out = "", rest = String(str == null ? "" : str), m;
+  while((m = rest.match(/【([^】]*)】|\//))){
+    out += plain(rest.slice(0, m.index));
+    if(m[1] != null) out += /^[\u3105-\u3129\u31A0-\u31BA]{2,}$/.test(m[1]) ? stack(m[1]) : esc(m[1]);
+    rest = rest.slice(m.index + m[0].length);
+  }
+  return out + plain(rest);
 }
 function cloneQ(q, uid){
   var c = {};
@@ -2510,12 +2522,12 @@ function cloneQ(q, uid){
 }
 function cap(w){ return w.charAt(0).toUpperCase() + w.slice(1); }
 
-/* 標音格式：Here you go. [hɪr][ju][go]｜【ㄏㄧ】爾/優/勾 */
+/* 標音格式：Here you go. [hɪr][ju][go]｜ㄏㄧ爾優勾（近似音不用括號與斜線，結合音上下組合） */
 function itemKK(item){
   return item.words.map(function(w){ return "[" + WORDS[w].kk + "]"; }).join("");
 }
 function itemNear(item){
-  return item.words.map(function(w){ return WORDS[w].near; }).join("/");
+  return item.words.map(function(w){ return WORDS[w].near; }).join("");
 }
 function phonLine(item, opts){
   opts = opts || {};
@@ -2834,7 +2846,7 @@ function wordQuizQuestion(wordKey, itemId){
   });
   return {type:"choice", kind:"小測驗", prompt:"「" + w.zh + "」是哪一個字？",
           itemId:itemId || null, wordQuiz:wordKey, options:opts,
-          explain:(w.kana || wordKey) + " [" + w.kk + "]｜" + w.near + "＝" + w.zh + "。" + w.rule,
+          explain:(w.kana || wordKey) + " [" + w.kk + "]｜" + nearText(w.near) + "＝" + w.zh + "。" + w.rule,
           others:othersText(opts)};
 }
 /* 🔴：聽句選英文（完整標音兩行版）或看中文選英文，交錯 */
@@ -3906,7 +3918,7 @@ function showFeedback(correct, correctText, kind, promoteEvent){
   if(item) phon = item.en + "　" + phonLine(item).replace(/<[^>]+>/g, "");
   else if(q.wordQuiz){
     var w = WORDS[q.wordQuiz];
-    phon = q.wordQuiz + " [" + w.kk + "]｜" + w.near + "＝" + w.zh;
+    phon = q.wordQuiz + " [" + w.kk + "]｜" + nearText(w.near) + "＝" + w.zh;
   }
   else if(q.phonText) phon = q.phonText;
   $("fb-phon").textContent = phon;
