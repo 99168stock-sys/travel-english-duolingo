@@ -2496,20 +2496,40 @@ function shuffle(a){
   return a;
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-/* 近似音顯示：拿掉【】括號與／斜線；連續注音（子音＋母音結合唸，如ㄊㄞ、ㄆㄌㄧ）改上下組合，像臺灣注音直式；單一注音與中文字照常橫排，（拉長）等說明保留 */
+/* 近似音顯示：拿掉【】括號與／斜線；上下組合最多一個子音＋一個母音（像臺灣注音直式，如ㄊ上ㄞ下）。
+   子音群不三層亂疊：flight ㄈㄌㄞ＝ㄈ＋ㄌ上ㄞ下（唸ㄈ來），please ㄆㄌㄧ＝ㄆ＋ㄌ上ㄧ下，twelve ㄊㄨㄝ＝ㄊ＋ㄨ上ㄝ下；
+   沒有母音的子音群（fl ㄈㄌ、pl ㄆㄌ）照常左右橫排；字尾子音（pass ㄆㄚㄙ 的ㄙ）不併入上下組合；
+   單一注音與中文字照常橫排，（拉長）等說明保留 */
 function nearText(str){ return String(str == null ? "" : str).replace(/[【】\/]/g, ""); }
 function nearHTML(str){
-  /* 括號與斜線只當分組邊界、不顯示：【ㄆㄌㄧ】ㄗ 的ㄗ不併入上下組合，【ㄨㄞ】/ㄈㄞ 分兩組上下組合 */
-  function stack(m){
-    return '<span class="zy" aria-label="' + m + '">' + m.split("").map(function(c){ return "<span>" + c + "</span>"; }).join("") + "</span>";
+  var CONS = "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"; /* 子音（聲母） */
+  var MED = "ㄧㄨㄩ"; /* 介音：單獨當母音用（ㄙㄧ），後接韻母時當滑音（ㄨㄞ、ㄧㄥ） */
+  function stack(a, b){
+    return '<span class="zy" aria-label="' + a + b + '"><span>' + a + "</span><span>" + b + "</span></span>";
+  }
+  /* 一串連續注音切成「一個子音＋一個母音」的上下組合，其餘單字橫排 */
+  function run(s){
+    var out = "", i = 0;
+    while(i < s.length){
+      var a = s[i], b = s[i + 1], c = s[i + 2];
+      var aC = CONS.indexOf(a) > -1, aM = MED.indexOf(a) > -1;
+      var bC = b && CONS.indexOf(b) > -1, bM = b && MED.indexOf(b) > -1;
+      var cV = c && CONS.indexOf(c) === -1; /* 第三個是母音（介音或韻母） */
+      if(aC && bC && cV){ out += a; i += 1; } /* 子音群＋母音：先出第一個子音，剩下子音＋母音上下組合 */
+      else if(aC && bM && cV && MED.indexOf(c) === -1){ out += a; i += 1; } /* ㄊㄨㄝ：ㄊ＋ㄨ上ㄝ下 */
+      else if(b && !bC && (aC || aM)){ out += stack(a, b); i += 2; } /* 一個子音（或滑音）＋一個母音上下組合 */
+      else { out += a; i += 1; } /* 單一注音、無母音子音群、字尾子音：橫排 */
+    }
+    return out;
   }
   function plain(t){
-    return esc(t).replace(/[\u3105-\u3129\u31A0-\u31BA]{2,}/g, stack);
+    return esc(t).replace(/[\u3105-\u3129\u31A0-\u31BA]+/g, run);
   }
+  /* 括號與斜線只當分組邊界、不顯示：【ㄆㄌㄧ】ㄗ 的ㄗ不併入上下組合，【ㄨㄞ】/ㄈㄞ 分兩組 */
   var out = "", rest = String(str == null ? "" : str), m;
   while((m = rest.match(/【([^】]*)】|\//))){
     out += plain(rest.slice(0, m.index));
-    if(m[1] != null) out += /^[\u3105-\u3129\u31A0-\u31BA]{2,}$/.test(m[1]) ? stack(m[1]) : esc(m[1]);
+    if(m[1] != null) out += plain(m[1]);
     rest = rest.slice(m.index + m[0].length);
   }
   return out + plain(rest);
