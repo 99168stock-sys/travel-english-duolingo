@@ -1071,7 +1071,7 @@ mark.key-hl{background:#fff3bf;color:#7a5b00;border-radius:6px;padding:0 4px;fon
         <button type="button" class="switch" id="opt-blind" role="switch" aria-checked="false" aria-label="盲聽模式"><span class="rail"></span><span class="knob"></span></button>
       </div>
       <div class="toggle-row compact">
-        <div><div class="t1">自動播放發音</div><div class="t2">預設關閉（手機需點按才播音）；開啟後題目出現自動唸一次</div></div>
+        <div><div class="t1">自動播放發音</div><div class="t2">預設關閉；開啟後只有句子題自動唸一次，單字卡不自動唸，要聽自己按喇叭</div></div>
         <button type="button" class="switch" id="opt-autoplay" role="switch" aria-checked="false" aria-label="自動播放發音"><span class="rail"></span><span class="knob"></span></button>
       </div>
     </div>
@@ -2951,7 +2951,7 @@ function othersText(opts){
     .map(function(o){ return o.t + "＝" + o.zh; }).join("；") + "。";
 }
 function teachQuestion(wordKey, itemId){
-  return {type:"teach", kind:"新單字・先教後考", prompt:"先認識這個字，跟著唸一遍",
+  return {type:"teach", kind:"新單字・先教後考", prompt:"先認識這個字，要聽發音自己按喇叭",
           word:wordKey, itemId:itemId || null};
 }
 function wordQuizQuestion(wordKey, itemId){
@@ -3399,11 +3399,11 @@ function nextQuestion(){
   renderTop();
   window.scrollTo(0, 0);
   var q = S.current, sid = S.id;
-  if(S.autoplay && q.type !== "blind2"){
+  /* 單字卡不自動發音（Ching 指定自己按才唸），即使開了自動播放也跳過 teach */
+  if(S.autoplay && q.type !== "blind2" && q.type !== "teach"){
     setTimeout(function(){
       if(!S || S.id !== sid || S.current !== q || $("screen-lesson").hidden) return;
-      if(q.type === "teach") speak(WORDS[q.word].kana || q.word, 0.9, null);
-      else if(q.gist) playGist(q.gist.lines, null);
+      if(q.gist) playGist(q.gist.lines, null);
       else if(q.dialogue) playAudio(q.dialogue.audio, null);
       else if(q.audio) playAudio(q.audio, null);
       else if(q.audioText && !q.hideStimulus) speak(q.audioText, 1, null);
@@ -3714,12 +3714,11 @@ function bindQuestion(q, item){
   }
 
   if(q.type === "teach"){
-    /* 單字卡左右滑：左滑下一個、右滑上一個（也可點按鈕），換字自動唸 */
+    /* 單字卡左右滑：左滑下一個、右滑上一個（也可點按鈕），換字不自動唸，自己按喇叭才唸 */
     function switchWord(dir){
       var keys = Object.keys(WORDS), idx = keys.indexOf(q.word);
       q.word = keys[(idx + dir + keys.length) % keys.length];
       S.locked = false; renderQuestion(); window.scrollTo(0, 0);
-      speak(WORDS[q.word].kana || q.word, 0.9, null);
     }
     $("q-area").querySelectorAll("[data-word-nav]").forEach(function(btn){
       btn.addEventListener("click", function(){ switchWord(parseInt(btn.getAttribute("data-word-nav"), 10)); });
