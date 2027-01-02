@@ -1,5 +1,5 @@
 /* 學旅遊外語離線快取：改版時換快取名，舊快取在 activate 時清掉 */
-const CACHE = 'travel-language-20270102-v6';
+const CACHE = 'travel-language-20270102-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
